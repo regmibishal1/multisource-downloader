@@ -45,7 +45,7 @@ pywin32-ctypes==0.2.3
 requests==2.34.2
 requests-oauthlib==2.0.0
 setuptools==83.0.0
-soupsieve==2.9
+soupsieve==4.0
 tqdm==4.67.1
 typing_extensions==4.15.0
 urllib3==2.8.0
