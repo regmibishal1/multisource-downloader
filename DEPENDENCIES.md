@@ -31,6 +31,15 @@ To go back, reinstall from the saved freeze: `.\penv\Scripts\python.exe -m pip i
 Change log
 ----------
 
+### 2026-12-03
+
+- Security fixes for open Dependabot alerts, each the fixed version named in the advisory and with no
+  advisory of its own on OSV: `certifi` 2025.8.3 to 2026.10.18 (CA bundle; GHSA-6q48-6c7w-9gw2), `brotli` 1.2.0
+  to 1.2.1 (GHSA-9v8h-qqgm-4m35), `pyasn1` 0.6.4 to 0.6.5 (four decoder advisories), `oauthlib` 4.0.0 to 4.0.1
+  (GHSA-3jp2-3mrg-2vxc; server-side device flow, which this app does not use). `pip check` clean, full suite
+  443 tests passed before and after (51 skipped). Still open, as new major versions waiting for a decision:
+  `soupsieve` 4, `filelock` 4, `setuptools` 84.
+
 ### 2026-10-11
 
 - `google-auth` 2.40.3 to 2.61.0, for "Connect with your own Google Cloud project". Its signing code now uses `cryptography` (added, 50.0.2, which has no open alerts) instead of `rsa` and `cachetools`, which were removed from `penv` as nothing else needs them. `google-auth-oauthlib` 1.5.0 stays; it accepts this version.

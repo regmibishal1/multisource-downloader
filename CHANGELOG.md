@@ -7,6 +7,11 @@
 - `google-auth` 2.61.0 (was 2.40.3) for "Connect with your own Google Cloud project". It brings
   `cryptography` 50.0.2 in place of `rsa` and `cachetools`.
 
+### Security
+
+- Security fixes for known advisories: `certifi` 2026.10.18 (was 2025.8.3; removes distrusted root
+  certificates), `brotli` 1.2.1 (was 1.2.0), `pyasn1` 0.6.5 (was 0.6.4), `oauthlib` 4.0.1 (was 4.0.0).
+
 ## 0.3.2 (2026-10-11)
 
 Fixes for Linux and macOS, found by running the window tests on every system in CI.
