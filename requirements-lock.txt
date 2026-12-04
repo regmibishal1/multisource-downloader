@@ -10,7 +10,7 @@
 altgraph==0.17.5
 beautifulsoup4==4.13.5
 bottle==0.13.4
-brotli==1.2.0
+brotli==1.2.1
 certifi==2026.10.18
 cffi==2.0.0
 charset-normalizer==3.4.3
