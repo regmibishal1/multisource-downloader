@@ -11,6 +11,8 @@
 
 - Security fixes for known advisories: `certifi` 2026.10.18 (was 2025.8.3; removes distrusted root
   certificates), `brotli` 1.2.1 (was 1.2.0), `pyasn1` 0.6.5 (was 0.6.4), `oauthlib` 4.0.1 (was 4.0.0).
+- Security fixes that are new major versions: `soupsieve` 4.0 (was 2.9; used only through Beautiful Soup),
+  `filelock` 4.2.1 (was 3.32.7; used only by gdown), `setuptools` 84.1.0 (was 83.0.0; build only).
 
 ## 0.3.2 (2026-10-11)
 
