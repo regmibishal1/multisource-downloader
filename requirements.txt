@@ -30,7 +30,7 @@ pythonnet==3.2.1; sys_platform == "win32"
 pywebview==6.2.1
 requests==2.34.2
 requests-oauthlib==2.0.0
-setuptools==83.0.0
+setuptools==84.1.0
 soupsieve==4.0
 tqdm==4.67.1
 typing_extensions==4.15.0
