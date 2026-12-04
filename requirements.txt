@@ -21,7 +21,7 @@ oauthlib==4.0.0
 mutagen==1.48.1
 packaging==26.0
 proxy_tools==0.1.0
-pyasn1==0.6.4
+pyasn1==0.6.5
 pyasn1_modules==0.4.2
 pycparser==2.23
 pycryptodomex==3.24.0
