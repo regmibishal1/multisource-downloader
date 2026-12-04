@@ -37,8 +37,12 @@ Change log
   advisory of its own on OSV: `certifi` 2025.8.3 to 2026.10.18 (CA bundle; GHSA-6q48-6c7w-9gw2), `brotli` 1.2.0
   to 1.2.1 (GHSA-9v8h-qqgm-4m35), `pyasn1` 0.6.4 to 0.6.5 (four decoder advisories), `oauthlib` 4.0.0 to 4.0.1
   (GHSA-3jp2-3mrg-2vxc; server-side device flow, which this app does not use). `pip check` clean, full suite
-  443 tests passed before and after (51 skipped). Still open, as new major versions waiting for a decision:
-  `soupsieve` 4, `filelock` 4, `setuptools` 84.
+  443 tests passed before and after (51 skipped).
+- The new major versions, approved by the owner on 2026-12-03, one at a time with the full suite after each
+  (443 OK, 51 skipped, every time): `soupsieve` 2.9 to 4.0 (8 alerts; only Beautiful Soup uses it, and the app
+  calls no CSS selectors; 4.0 stops selectors reaching into `template` and `iframe` contents), `filelock` 3.32.7
+  to 4.2.1 (26 alerts; only gdown uses it, with no upper bound), `setuptools` 83.0.0 to 84.1.0 (build only,
+  for PyInstaller; the CI Windows build checks it).
 
 ### 2026-10-11
 
