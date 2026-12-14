@@ -31,6 +31,14 @@ To go back, reinstall from the saved freeze: `.\penv\Scripts\python.exe -m pip i
 Change log
 ----------
 
+### 2026-12-13
+
+- `filelock` 4.2.1 to 4.3.0, which fixes the 30 open advisories (60 Dependabot alerts, one per requirements
+  file; 6 medium, the rest low; among them GHSA-jcf5-mpj4-xfg8, GHSA-fmp2-7mgr-gp5h, GHSA-22wc-j8c9-7gxg,
+  GHSA-c7vg-7rqj-fjhq, GHSA-cx2x-xp53-fq3w). Published 2026-11-22 (21 days), same owners (tox-dev), no dependencies, no advisory of its own on OSV. Only
+  gdown uses it. The diff is a large internal rewrite of the lock code (OS calls through ctypes, no network or
+  subprocess use). `pip check` clean, full suite 443 tests passed before and after (52 skipped).
+
 ### 2026-12-03
 
 - Security fixes for open Dependabot alerts, each the fixed version named in the advisory and with no
