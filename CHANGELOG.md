@@ -6,6 +6,8 @@
 
 - `google-auth` 2.61.0 (was 2.40.3) for "Connect with your own Google Cloud project". It brings
   `cryptography` 50.0.2 in place of `rsa` and `cachetools`.
+- Instaloader 4.16.1 (was 4.15.3) in the project environment: fixes for reading Instagram posts and
+  profiles.
 
 ### Security
 

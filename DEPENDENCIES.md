@@ -31,6 +31,16 @@ To go back, reinstall from the saved freeze: `.\penv\Scripts\python.exe -m pip i
 Change log
 ----------
 
+### 2026-12-23
+
+- `instaloader` 4.15.3 to 4.16.1: 4.16 and 4.16.1 fix reading posts and profiles (`Profile.get_posts()`,
+  `Post._obtain_metadata()`), signed in and signed out. Published 2026-11-29 (24 days), same authors, still
+  needs only `requests`, no advisory on OSV. Its lowest Python is now 3.10 (was 3.9), which is also this
+  project's. The diff against 4.15.3 (6 files) talks to the same hosts as before and adds no file writes or
+  program calls. The lowest version in `pyproject.toml` stays 4.15.3. `pip check` clean, full suite 443 tests
+  passed before and after (51 skipped); `scripts/smoke.py --only instagram` saved both links without a
+  sign-in.
+
 ### 2026-12-13
 
 - `filelock` 4.2.1 to 4.3.0, which fixes the 30 open advisories (60 Dependabot alerts, one per requirements
