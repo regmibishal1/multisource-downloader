@@ -65,7 +65,9 @@ OAUTH_EXPIRED_MESSAGE = ('Your Google connection expired. This happens every 7 d
 NOT_CONNECTED_MESSAGE = 'Connect Google Drive in Sign-ins first.'
 GDOWN6_NEEDED = 'Google Drive sign-in needs gdown 6 or newer: pip install -U gdown'
 
-_PRIVATE_HINTS = ('permission', 'cannot retrieve the public link', 'access denied', 'sign in', '401', '403')
+# 'anyone with the link': gdown 7 words a refused Docs, Sheets or Slides export without the word "permission"
+_PRIVATE_HINTS = ('permission', 'cannot retrieve the public link', 'anyone with the link', 'access denied', 'sign in',
+                  '401', '403')
 
 
 def parse_drive_id(url):
