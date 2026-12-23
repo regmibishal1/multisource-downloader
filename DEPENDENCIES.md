@@ -53,8 +53,22 @@ Change log
   Certigna, QuoVadis Root CA 1 G3 and 3 G3. Only the bundle and the version number differ from 2026.10.18.
   The owner approved it on 2026-12-23. `pip check` clean, full suite 443 tests passed before and after
   (51 skipped), and each platform's site still verifies against the new bundle.
-- Not updated: `yt-dlp` stays at 2026.8.19. 2026.12.12 was 10 days old. 2026.12.6 needs Python 3.11 or
-  newer, `yt-dlp-ejs` 0.9.0 and `certifi` 2026.10.19 or newer, so the three go together in their own change.
+- `yt-dlp` 2026.8.19 to 2026.12.06, with `yt-dlp-ejs` 0.8.0 to 0.9.0, which it pins. Both are built by
+  yt-dlp's own release workflows (PyPI attestations, as for the versions before); 2026.12.06 was published
+  2026-12-06 (17 days) and 0.9.0 on 2026-12-05 (18 days), and no advisory on OSV affects either. Four
+  releases of site reader updates; in the core, 2026.12.06 stops sending `Authorization` and
+  `Proxy-Authorization` headers on a redirect. The owner approved the three together on 2026-12-23.
+  - Since 2026.10.26 yt-dlp needs Python 3.11 or newer, so `requirements.txt` does too. `pip install .` on
+    Python 3.10 still works and gets 2026.10.21, the last version for it, so the lowest version in
+    `pyproject.toml` stays.
+  - The pin is written `2026.12.06` because that is how the package's own metadata spells it, and
+    `scripts/snapshot_env.py` copies it; pip reads it as 2026.12.6.
+  - Deno 2.9.7 is still enough (yt-dlp asks for 2.3.0 or newer).
+  - 2026.12.12 was 10 days old and is left until it has been out for two weeks.
+  - `pip check` clean, full suite 443 tests passed before and after (51 skipped). `scripts/smoke.py` with no
+    sign-ins gave the same results before and after: YouTube, X, TikTok and Facebook saved, the two expected
+    failures as expected, and Reddit (asks for a sign-in) and the Google Drive link (now private) failed both
+    times. Instagram and Bluesky saved after.
 
 ### 2026-12-13
 

@@ -10,6 +10,8 @@
   profiles.
 - gallery-dl 1.32.22 (was 1.32.16) in the project environment: site reader updates.
 - `certifi` 2026.11.20 (was 2026.10.18) in the project environment: the newer CA bundle that yt-dlp asks for.
+- yt-dlp 2026.12.6 (was 2026.8.19) with yt-dlp-ejs 0.9.0 in the project environment. yt-dlp now needs
+  Python 3.11 or newer; on Python 3.10, `pip install .` gets yt-dlp 2026.10.21, the last version for it.
 
 ### Security
 
