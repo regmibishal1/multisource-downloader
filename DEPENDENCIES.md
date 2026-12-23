@@ -31,6 +31,23 @@ To go back, reinstall from the saved freeze: `.\penv\Scripts\python.exe -m pip i
 Change log
 ----------
 
+### 2026-12-23
+
+- `instaloader` 4.15.3 to 4.16.1: 4.16 and 4.16.1 fix reading posts and profiles (`Profile.get_posts()`,
+  `Post._obtain_metadata()`), signed in and signed out. Published 2026-11-29 (24 days), same authors, still
+  needs only `requests`, no advisory on OSV. Its lowest Python is now 3.10 (was 3.9), which is also this
+  project's. The diff against 4.15.3 (6 files) talks to the same hosts as before and adds no file writes or
+  program calls. The lowest version in `pyproject.toml` stays 4.15.3. `pip check` clean, full suite 443 tests
+  passed before and after (51 skipped); `scripts/smoke.py --only instagram` saved both links without a
+  sign-in.
+- `gallery-dl` 1.32.16 to 1.32.22: six releases of site reader updates, with six new readers. Published
+  2026-12-04 (19 days), same author and home page, still needs only `requests`, no advisory on OSV. Outside
+  the site readers the diff is type checks and a strict configuration option; nothing new runs a program.
+  1.32.23 came out on 2026-12-22 and is left until it has been out for two weeks. `pip check` clean, full
+  suite 443 tests passed before and after (51 skipped); `scripts/smoke.py --only bluesky` saved its link.
+- Not updated: `yt-dlp` stays at 2026.8.19. 2026.12.12 was 10 days old. 2026.12.6 needs Python 3.11 or
+  newer, `yt-dlp-ejs` 0.9.0 and `certifi` 2026.10.19 or newer, so the three go together in their own change.
+
 ### 2026-12-13
 
 - `filelock` 4.2.1 to 4.3.0, which fixes the 30 open advisories (60 Dependabot alerts, one per requirements
