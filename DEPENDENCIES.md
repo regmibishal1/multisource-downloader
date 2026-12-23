@@ -45,6 +45,14 @@ Change log
   the site readers the diff is type checks and a strict configuration option; nothing new runs a program.
   1.32.23 came out on 2026-12-22 and is left until it has been out for two weeks. `pip check` clean, full
   suite 443 tests passed before and after (51 skipped); `scripts/smoke.py --only bluesky` saved its link.
+- `certifi` 2026.10.18 to 2026.11.20 (CA bundle), which yt-dlp 2026.12.6 asks for (2026.10.19 or newer).
+  Published 2026-11-20 (33 days), built by certifi's own release workflow like 2026.10.18, no dependencies,
+  and no advisory on OSV affects it. The newest advisory, GHSA-6q48-6c7w-9gw2 of 2026-10-20 (emSign), was
+  fixed in 2026.10.18; upstream then put back the one emSign root that was not affected
+  (`emSign Root CA - G1`, in 2026.10.19). This version also drops five roots: Buypass Class 2 and Class 3,
+  Certigna, QuoVadis Root CA 1 G3 and 3 G3. Only the bundle and the version number differ from 2026.10.18.
+  The owner approved it on 2026-12-23. `pip check` clean, full suite 443 tests passed before and after
+  (51 skipped), and each platform's site still verifies against the new bundle.
 - Not updated: `yt-dlp` stays at 2026.8.19. 2026.12.12 was 10 days old. 2026.12.6 needs Python 3.11 or
   newer, `yt-dlp-ejs` 0.9.0 and `certifi` 2026.10.19 or newer, so the three go together in their own change.
 
