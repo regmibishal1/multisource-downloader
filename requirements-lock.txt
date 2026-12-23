@@ -19,7 +19,7 @@ colorama==0.4.6
 cryptography==50.0.2
 decorator==4.4.2
 filelock==4.3.0
-gallery_dl==1.32.16
+gallery_dl==1.32.22
 gdown==6.4.2
 google-auth==2.61.0
 google-auth-oauthlib==1.5.0

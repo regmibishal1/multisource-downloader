@@ -40,6 +40,13 @@ Change log
   program calls. The lowest version in `pyproject.toml` stays 4.15.3. `pip check` clean, full suite 443 tests
   passed before and after (51 skipped); `scripts/smoke.py --only instagram` saved both links without a
   sign-in.
+- `gallery-dl` 1.32.16 to 1.32.22: six releases of site reader updates, with six new readers. Published
+  2026-12-04 (19 days), same author and home page, still needs only `requests`, no advisory on OSV. Outside
+  the site readers the diff is type checks and a strict configuration option; nothing new runs a program.
+  1.32.23 came out on 2026-12-22 and is left until it has been out for two weeks. `pip check` clean, full
+  suite 443 tests passed before and after (51 skipped); `scripts/smoke.py --only bluesky` saved its link.
+- Not updated: `yt-dlp` stays at 2026.8.19. 2026.12.12 was 10 days old. 2026.12.6 needs Python 3.11 or
+  newer, `yt-dlp-ejs` 0.9.0 and `certifi` 2026.10.19 or newer, so the three go together in their own change.
 
 ### 2026-12-13
 
