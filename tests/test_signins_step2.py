@@ -221,6 +221,17 @@ class DriveDownloadTests(TempStore):
         self.assertEqual(gdrive.PRIVATE_MESSAGE, str(ctx.exception))
         self.assertTrue(signins.looks_like_auth_error(str(ctx.exception)))  # offers sign-in
 
+    def test_private_document_without_signin_gdown_7(self):
+        # gdown 7's text when Google answers a Docs, Sheets or Slides export with a page instead of the file
+        h = self.handler()
+        refused = RuntimeError('gdown failed: Failed to export the file:\n\n\thttps://docs.google.com/spreadsheets/'
+                               'd/F1/export?format=xlsx\n\nGoogle answered HTTP 200 instead of a download. The file '
+                               "may not support this format, or it may not be shared with 'Anyone with the link'.")
+        with mock.patch.object(h, '_download_public_file', side_effect=refused):
+            with self.assertRaises(RuntimeError) as ctx:
+                h.download('https://drive.google.com/file/d/F1/view', str(self.tmp), {})
+        self.assertEqual(gdrive.PRIVATE_MESSAGE, str(ctx.exception))
+
     def test_other_errors_are_not_turned_into_sign_in_errors(self):
         h = self.handler()
         with mock.patch.object(h, '_download_public_file', side_effect=RuntimeError('gdown failed: timed out')):
@@ -271,7 +282,7 @@ class DriveDownloadTests(TempStore):
             h.download('https://drive.google.com/file/d/F1/view', str(self.tmp), {'method': 'public'})
         oauth.assert_not_called()
 
-    def test_gdown_5_and_6_arguments(self):
+    def test_gdown_5_6_and_7_arguments(self):
         h = self.handler()
 
         def gdown5(url=None, output=None, quiet=False, fuzzy=False, use_cookies=True):
@@ -280,9 +291,13 @@ class DriveDownloadTests(TempStore):
         def gdown6(url=None, output=None, quiet=False, use_cookies=True, cookies_file=None):
             pass
 
+        def gdown7(url=None, output=None, quiet=False, use_cookies=True, cookies_file=None, clobber=False):
+            pass
+
         self.assertEqual({'quiet': False, 'fuzzy': True}, h._gdown_kwargs(gdown5, None))
         self.assertEqual({'quiet': False}, h._gdown_kwargs(gdown6, None))
         self.assertEqual({'quiet': False, 'cookies_file': 'c.txt'}, h._gdown_kwargs(gdown6, 'c.txt'))
+        self.assertEqual({'quiet': False}, h._gdown_kwargs(gdown7, None))  # clobber stays off: keep, never replace
         with self.assertRaises(RuntimeError) as ctx:
             h._gdown_kwargs(gdown5, 'c.txt')
         self.assertEqual(gdrive.GDOWN6_NEEDED, str(ctx.exception))

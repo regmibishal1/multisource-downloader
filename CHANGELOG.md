@@ -13,8 +13,16 @@
 - yt-dlp 2026.12.6 (was 2026.8.19) with yt-dlp-ejs 0.9.0 in the project environment. yt-dlp now needs
   Python 3.11 or newer; on Python 3.10, `pip install .` gets yt-dlp 2026.10.21, the last version for it.
 
+### Fixed
+
+- Public Google Docs, Sheets and Slides download again, alone and inside a shared folder. Google changed how
+  it answers their download address and gdown 6.4.2 reported them as private.
+
 ### Security
 
+- gdown 7.0.1 (was 6.4.2) in the project environment, with the fixes for GHSA-67r3-jh7p-m76q and
+  GHSA-xfj4-472c-h7rp. The app was not exposed to either, since every download goes to its own new folder
+  first.
 - Security fixes for known advisories: `certifi` 2026.10.18 (was 2025.8.3; removes distrusted root
   certificates), `brotli` 1.2.1 (was 1.2.0), `pyasn1` 0.6.5 (was 0.6.4), `oauthlib` 4.0.1 (was 4.0.0).
 - `filelock` 4.3.0 (was 4.2.1; 30 advisories, used only by gdown).

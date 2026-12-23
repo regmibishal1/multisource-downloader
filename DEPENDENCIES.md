@@ -67,8 +67,34 @@ Change log
   - 2026.12.12 was 10 days old and is left until it has been out for two weeks.
   - `pip check` clean, full suite 443 tests passed before and after (51 skipped). `scripts/smoke.py` with no
     sign-ins gave the same results before and after: YouTube, X, TikTok and Facebook saved, the two expected
-    failures as expected, and Reddit (asks for a sign-in) and the Google Drive link (now private) failed both
-    times. Instagram and Bluesky saved after.
+    failures as expected, and Reddit (asks for a sign-in) and the Google Drive link (reported as private; see
+    the gdown entry below) failed both times. Instagram and Bluesky saved after.
+- `gdown` 6.4.2 to 7.0.1, a new major version and one day old, approved by the owner on 2026-12-23 as a named
+  exception to the two-week wait because it is the security fix. Built by gdown's own release workflow (PyPI
+  attestation, as for 6.4.2), same author, same requirements, both wheel hashes checked against PyPI.
+  - Why: the weekly canary (issue 57) failed on the Google Drive link since 2026-11-09. The file was not
+    private. Google began answering the old download address of Docs, Sheets and Slides with a 404, and
+    gdown 6.4.2 reads that as a refusal; 6.5.2 fixed it. The canary's run with the newest downloaders saved
+    the link with 6.5.2 and with 7.0.0.
+  - Security: 7.0.0 fixes GHSA-67r3-jh7p-m76q (a download that takes its name from Drive replaced an
+    existing file of that name) and 7.0.1 fixes GHSA-xfj4-472c-h7rp (`cached_download` on Windows). The app
+    was not exposed to either: every download goes to its own new staging folder and is then moved without
+    replacing anything, and the app does not call `cached_download`.
+  - Read: the whole diff from 6.4.2 (6.5.0, 6.5.1, 6.5.2, 7.0.0, 7.0.1). It talks to the same hosts and adds
+    no program calls. What changes for callers: a current Chrome User-Agent by default, partial files end in
+    `.gdown.part`, a file whose name Drive picks is saved as `NAME.1` instead of replacing `NAME` unless
+    `clobber=True`, and a folder saved under its Drive name fails if that path exists. The app passes no
+    User-Agent, treats anything ending in `.part` as temporary, never passes `clobber`, and gives folders an
+    explicit path, so none of this changes what it does.
+  - One code change: gdown 7 words a refused Docs, Sheets or Slides export without the word "permission", so
+    `'anyone with the link'` is now one of the hints that turn a refusal into the app's "This file is private"
+    message. Two tests added.
+  - `pip check` clean; full suite 443 tests passed before, 444 after (51 skipped). Real downloads through the
+    app, no sign-in, before and after: the example spreadsheet failed, then saved; gdown's example folder
+    failed on its three Google Docs files, then saved all 332 files; a plain file saved both times; a link
+    that really is not shared gave the "private" message both times. A second run into the same folder
+    reported both links as already saved. `scripts/smoke.py` after: every link as expected except Reddit,
+    which asks this network to sign in.
 
 ### 2026-12-13
 
